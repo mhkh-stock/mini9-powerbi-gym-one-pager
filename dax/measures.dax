@@ -33,7 +33,8 @@ Total Check-ins = COUNTROWS ( fact_checkins )
 Avg Check-ins per Active Member =
 DIVIDE ( [Total Check-ins], [Active Members] )
 
-// Jan–Jun 2026 is 26 weeks; per-week rate is the comparable number.
+// Jan–Jun 2026 is 181 days, ≈ 26 weeks; the measure uses 26 as the
+// rounded week count, so the rate is 2,387 / (50 × 26) = 1.84.
 Avg Check-ins per Member per Week =
 DIVIDE ( [Total Check-ins], [Active Members] * 26 )
 

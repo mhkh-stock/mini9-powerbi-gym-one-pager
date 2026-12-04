@@ -5,7 +5,7 @@ fictional members, fictional payments. Never claimed as real client
 or real business data.
 
 The Power BI half of the portfolio, after Mini #8's SQL date pack:
-a star-schema model, 9 DAX measures, and a 15-minute build guide that
+a star-schema model, 10 DAX measures, and a 15-minute build guide that
 ends in a one-page dashboard — with preview renders proving the model
 first. No `.pbix` is bundled: Power BI Desktop authors it from this
 model (a `.pbix` is a binary only Power BI can write — shipping one
@@ -20,7 +20,7 @@ CSVs: `data/*.csv` (generated deterministically, seed 9) · Dictionary:
 `data/README.md` · Built database: `data/gym.db` (rebuild any time
 with `python3 src/build_model.py`).
 
-## How to run (3 steps)
+## How to run (5 steps)
 
 1. `cd mini9-powerbi-gym-one-pager`
 2. `python3 src/generate_data.py` — regenerates `data/*.csv`
@@ -28,7 +28,7 @@ with `python3 src/build_model.py`).
 3. `python3 src/build_model.py` — builds `data/gym.db` + writes
    `outputs/kpi_summary.txt`
 4. `python3 src/render_previews.py` — renders the 4 preview PNGs
-5. `python3 src/checks.py` — 39 checks, all passing
+5. `python3 src/checks.py` — 41 checks, all passing
 
 Requires Python 3.10+ and SQLite (standard library) + matplotlib
 for the previews. Verified on Python 3.12.3, SQLite 3.45.1.
@@ -53,6 +53,7 @@ for Power BI are listed in `powerbi/build-guide.md`.
 | `Avg Check-ins per Member per Week` | The comparable usage rate | 1.84 |
 | `Failed Payments` | How many payments bounced? | 3 |
 | `Failed Payment Rate` | Bounce rate | 1.2% (3 of 255) |
+| `Revenue Share by Plan` | Each plan's share of paid revenue (use in the plan bar visual) | Standard 38.1%, Premium 37.9%, Family 16.9%, Basic 7.1% |
 
 ## Key findings (from the verified run)
 

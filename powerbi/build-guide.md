@@ -10,7 +10,7 @@ binary only Power BI can write — shipping one would be faking it).
 - `data/members.csv`, `data/plans.csv`, `data/checkins.csv`,
   `data/payments.csv` (SAMPLE data — fictional Lahore gym, Jan–Jun 2026)
 - `model/schema.sql` (the star schema; the CSVs already match it)
-- `dax/measures.dax` (9 measures — copy-paste, one at a time)
+- `dax/measures.dax` (10 measures — copy-paste, one at a time)
 
 ## 1. Load the data (3 min)
 
@@ -35,6 +35,9 @@ Model view → drag these relationships (single direction, one-to-many):
 Star schema: `dim_member` and `dim_plan` are the dimensions,
 `fact_checkins` and `fact_payments` the facts. No relationship is
 needed between the two fact tables — they join through the member.
+`dim_date` (181 days, Jan–Jun 2026) lives in the SQLite model only —
+it is built by `src/build_model.py` for the checks, not loaded as a
+CSV, and none of this one-pager's measures needs it.
 
 ## 3. Add the measures (3 min)
 
@@ -42,8 +45,10 @@ Modeling → **New measure** → paste each block from `dax/measures.dax`:
 `Total Revenue`, `MRR`, `Active Members`, `Churn Rate`,
 `Total Check-ins`, `Avg Check-ins per Active Member`,
 `Avg Check-ins per Member per Week`, `Failed Payments`,
-`Failed Payment Rate`. Format: revenue/MRR as whole-number currency
-(PKR), churn/failed rates as percentages (1 decimal).
+`Failed Payment Rate`, `Revenue Share by Plan` (use it in visual 3,
+the plan bar, to show each plan's share of paid revenue). Format:
+revenue/MRR as whole-number currency (PKR), churn/failed rates as
+percentages (1 decimal), revenue share as a percentage (1 decimal).
 
 ## 4. Build the page (5 min)
 

@@ -1,2 +1,5 @@
-# Mini #9 — pinned, verified with Python 3.12
-matplotlib==3.6.3
+# Mini #9 — pinned, verified with Python 3.12.3 (clean venv)
+# matplotlib 3.6.3 has NO Python 3.12 wheel: a fresh
+# `pip install -r requirements.txt` fails building it from source.
+# 3.8.4 installs cleanly on 3.12 and renders the previews identically.
+matplotlib==3.8.4

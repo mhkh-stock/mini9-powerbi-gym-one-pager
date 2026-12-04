@@ -94,6 +94,16 @@ def main():
                     key=lambda h: sum(1 for c in checkins if int(c["checkin_hour"]) == h))
     check("peak check-in hour is 7 or 18 (the two designed peaks)",
           peak_hour in (7, 18), f"peak hour {peak_hour}:00")
+    plan_name = {p["plan_id"]: p["plan_name"] for p in plans}
+    plan_share = {plan_name[pid]:
+                  round(sum(int(p["amount_pkr"]) for p in paid
+                            if p["plan_id"] == pid) / revenue * 100, 1)
+                  for pid in plan_name}
+    check("Revenue Share by Plan twin: Standard 38.1, Premium 37.9, "
+          "Family 16.9, Basic 7.1",
+          plan_share == {"Standard": 38.1, "Premium": 37.9,
+                         "Family": 16.9, "Basic": 7.1},
+          str(plan_share))
 
     print("== SQLite model ==")
     con = sqlite3.connect(DB)
@@ -119,7 +129,7 @@ def main():
     for measure in ["Total Revenue", "MRR", "Active Members", "Churn Rate",
                     "Total Check-ins", "Avg Check-ins per Active Member",
                     "Avg Check-ins per Member per Week", "Failed Payments",
-                    "Failed Payment Rate"]:
+                    "Failed Payment Rate", "Revenue Share by Plan"]:
         check(f"DAX defines '{measure}'", measure in dax)
     for png in ["preview_revenue_by_month.png", "preview_checkins_by_weekday.png",
                 "preview_members_by_plan.png", "preview_checkins_by_hour.png"]:
